@@ -1,3 +1,21 @@
+## 通用
+###位运算
+#### 获取二进制数位
+获取最低位第一个1
+```java
+num & -num
+```
+数列获取头一个1
+```java
+int max = 1;for (int num : nums)while (max <= num)max <<= 1;
+```
+获取第一个0、1
+```java
+(~num) & -(~num); // 获取第一个0
+Integer.lowestOneBit​(~num); // 获取第一个0
+Integer.lowestOneBit (num); // 获取第一个1
+```
+
 ## Java
 
 ### 浮点值转int不会出现越界
