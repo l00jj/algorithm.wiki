@@ -17,7 +17,51 @@ Integer.lowestOneBit (num); // 获取第一个1
 ```
 
 ## Java
+### 便捷模板
+```java
+Deque<Integer> stack = new ArrayDeque();
+stack.addLast();
+stack.pollLast();
+Queue<Integer> queue = new LinkedList();
+queue.offer();
+queue.poll();
+while (!queue.isEmpty()) {}
+Queue<Integer> queue = new PriorityQueue<>((o1, o2) -> o2 - o1);
+queue.offer(1);
+queue.poll();
+// res = int[][]
+console.log(Arrays.deepToString(res));
+// res = int[]
+console.log(Arrays.toString(res));
+// res = ArrayList()
+console.log(Arrays.toString(res.toArray()));
+// res = HashSet()
+HashSet<Integer> set = new HashSet();
+int[] res = set.stream().mapToInt(Integer::intValue).toArray()
+// res = HashMap()
+map.forEach((k,v)->console.log("k="+k + "  v="+v));
 
+class console {
+    public static <T> void log(T... input){
+        StringBuilder sb = new StringBuilder();
+        for (T i: input) {
+            sb.append(i.toString());
+            sb.append(' ');
+        }
+        System.out.println(sb.toString());
+    }
+}
+    public static String to2(int num) {
+        int len = 32;
+        char[] chars = new char[len];
+        for (int i = 0; i < len; i++) {
+            chars[len - i - 1] = (char)('0' + (num >> i & 1));
+        }
+        return new String(chars);
+    }
+}
+
+```
 ### 浮点值转int不会出现越界
 Math.floor()存在一定的int保护机制，原理是浮点值转int时不会出现越界，最后一个硬转int会出现越界，数值不正确
 ```java
