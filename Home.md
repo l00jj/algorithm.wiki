@@ -85,6 +85,9 @@ dic = defaultdict(int)
 dic[0] += 1
 dic[-1] = 1
 ```
+### 二分查找bisect
+`bisect_left` 是有相同值出现，优先插左边
+`bisect_right` 是有相同值出现，优先插右边，等于高效版`bisect_left(nums, target, key = lambda v: v - 1)`
 ```python
 import bisect
 # 二分查找,_right下标 + 1
