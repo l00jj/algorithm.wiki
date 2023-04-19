@@ -88,6 +88,11 @@ dic[-1] = 1
 ### 二分查找bisect
 `bisect_left` 是有相同值出现，优先插左边  
 `bisect_right` 是有相同值出现，优先插右边，等于高效版`bisect_left(nums, target, key = lambda v: v - 1)`
+#### 二分查找某一区域长度
+`arr = [int...]`， 在arr内找出数值最小为`left`，最大为`right`，对应的最大区域长度或区域下标
+```python
+bisect_right(arr, right) - bisect_left(arr, left)
+```
 ```python
 import bisect
 # 二分查找,_right下标 + 1
