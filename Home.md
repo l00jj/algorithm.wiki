@@ -62,6 +62,35 @@ int[] res = set.stream().mapToInt(Integer::intValue).toArray()
 // res = HashMap()
 map.forEach((k,v)->console.log("k="+k + "  v="+v));
 ```
+### 自定义比较器
+```java
+@FunctionalInterface
+interface Comp {
+    boolean c(int a, int b);
+}
+
+class MyComparator {
+    public boolean max(int a, int b) {
+        return a > b;
+    }
+    public boolean min(int a, int b) {
+        return a < b;
+    }
+}
+
+class Solution {
+
+    static MyComparator comp = new MyComparator();
+
+    public int[] main(int[] nums) {
+        todo(45, 12, comp::max);
+    }
+    
+    public void todo(int a, int b, Comp comparator) {
+        System.out.print(comparator.c(a, b));
+    }
+}
+```
 ### Map和TreeMap配合模板
 ```java
 var groups = new HashMap<Integer, TreeMap<Integer, Integer>>();
