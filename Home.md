@@ -128,7 +128,11 @@ bisect_right(arr, right) - bisect_left(arr, left)
 #### Zip
 > [Zip API](https://docs.python.org/zh-cn/3/library/functions.html#zip)  
 
-在多个迭代器上并行迭代，从每个迭代器返回一个数据项组成元组。
+在多个迭代器上并行迭代，从每个迭代器返回一个数据项组成元组。  
+```python
+print(list(zip(range(4),range(5),range(6),range(7))))
+# [(0, 0, 0, 0), (1, 1, 1, 1), (2, 2, 2, 2), (3, 3, 3, 3)]
+```
 
 ### 函数如何引入比较器
 ```python
