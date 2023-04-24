@@ -124,6 +124,12 @@ bisect_right(arr, right) - bisect_left(arr, left)
 ```
 > [bisect API](http://study.yali.edu.cn/pythonhelp/library/bisect.html#module-bisect)  
 
+### 内置函数
+#### Zip
+> [Zip API](https://docs.python.org/zh-cn/3/library/functions.html#zip)  
+
+在多个迭代器上并行迭代，从每个迭代器返回一个数据项组成元组。
+
 ### 函数如何引入比较器
 ```python
 import operator
