@@ -125,6 +125,10 @@ bisect_right(arr, right) - bisect_left(arr, left)
 > [bisect API](http://study.yali.edu.cn/pythonhelp/library/bisect.html#module-bisect)  
 
 ### 内置函数
+#### 排序指南
+https://docs.python.org/zh-cn/3/howto/sorting.html#sortinghowto
+通常情况下，如果不显式加入指示，默认是对比成员本身或成员的第一个成员，指南内有对应的说明如何更改这个情况。
+
 #### Zip
 > [Zip API](https://docs.python.org/zh-cn/3/library/functions.html#zip)  
 
