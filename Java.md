@@ -27,12 +27,12 @@ class Solution {
     }
 }
 ```
-### Map和TreeMap配合模板
+# Map和TreeMap配合模板
 ```java
 var groups = new HashMap<Integer, TreeMap<Integer, Integer>>();
 for (int x : nums) groups.computeIfAbsent((x % k), key -> new TreeMap<>()).merge(x, 1, Integer::sum);
 ```
-### 浮点值转int不会出现越界
+# 浮点值转int不会出现越界
 Math.floor()存在一定的int保护机制，原理是浮点值转int时不会出现越界，最后一个硬转int会出现越界负数，数值不正确
 ```java
 System.out.println((int)Math.floor(1e10));
