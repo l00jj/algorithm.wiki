@@ -1,4 +1,46 @@
-## 骚操作
+# 自定义比较器
+```java
+@FunctionalInterface
+interface Comp {
+    boolean c(int a, int b);
+}
+
+class MyComparator {
+    public boolean max(int a, int b) {
+        return a > b;
+    }
+    public boolean min(int a, int b) {
+        return a < b;
+    }
+}
+
+class Solution {
+
+    static MyComparator comp = new MyComparator();
+
+    public int[] main(int[] nums) {
+        todo(45, 12, comp::max);
+    }
+    
+    public void todo(int a, int b, Comp comparator) {
+        System.out.print(comparator.c(a, b));
+    }
+}
+```
+### Map和TreeMap配合模板
+```java
+var groups = new HashMap<Integer, TreeMap<Integer, Integer>>();
+for (int x : nums) groups.computeIfAbsent((x % k), key -> new TreeMap<>()).merge(x, 1, Integer::sum);
+```
+### 浮点值转int不会出现越界
+Math.floor()存在一定的int保护机制，原理是浮点值转int时不会出现越界，最后一个硬转int会出现越界负数，数值不正确
+```java
+System.out.println((int)Math.floor(1e10));
+System.out.println((int)Math.floor(10000000000l));
+System.out.println((int)1e10);
+System.out.println((int)10000000000l);
+```
+# List改内置-骚操作
 ```java
 class Solution extends java.util.AbstractList<List<Integer>> {
 
