@@ -71,7 +71,8 @@ print(counter)
 
 # numpy
 ### count_nonzero
-科学型count，遇到0的情况自动none
+[numpy.count_nonzero](https://numpy.org/doc/stable/reference/generated/numpy.count_nonzero.html#numpy-count-nonzero)  
+统计非0非None的数量
 ```python
 import numpy as np
 class Solution:
