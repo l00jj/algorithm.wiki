@@ -15,6 +15,10 @@ int max = 1;for (int num : nums)while (max <= num)max <<= 1;
 Integer.lowestOneBit​(~num); // 获取第一个0
 Integer.lowestOneBit (num); // 获取第一个1
 ```
+取对数，y是x的i次方，知道y和x，求i
+```java
+Math.log10(y) / Math.log10(x)
+```
 
 ## Java
 ### 便捷模板
