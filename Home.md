@@ -19,6 +19,8 @@ Integer.lowestOneBit (num); // 获取第一个1
 ```java
 Math.log10(y) / Math.log10(x)
 ```
+### 余数技巧
+如果需要`%n`但又需要保留n，即`n%n`希望得到不是0是n，可以这样处理`(x - 1) % n + 1`  
 
 ## Java
 ### 便捷模板
