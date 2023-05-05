@@ -14,7 +14,10 @@ dic[-1] = 1
 ```
 ## 二分查找bisect
 `bisect_left` 是有相同值出现，优先插左边  
-`bisect_right` 是有相同值出现，优先插右边，等于高效版`bisect_left(nums, target, key = lambda v: v - 1)`
+`bisect_right` 是有相同值出现，优先插右边，等于高效版`bisect_left(nums, target, key = lambda v: v - 1)`  
+
+python 采用相似对比的原则，如果target是一个int，那么nums中对比的也是int，如果nums是一个二维或多维数组，可以用自定义key进行精确获取，也可以直接改变target，例如当前是一组二维数组，需要对比的是子数组中第一个数值，可以`bisect_left(nums, [target])`，把target转成数组。  
+
 ### 二分查找某一区域长度
 `arr = [int...]`， 在arr内找出数值最小为`left`，最大为`right`，对应的最大区域长度或区域下标
 ```python
