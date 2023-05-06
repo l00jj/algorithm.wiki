@@ -54,8 +54,8 @@ print(list(zip(range(4),range(5),range(6),range(7))))
 ```python
 pairwise('ABCDEFG')
 # --> AB BC CD DE EF FG
-print(dict(pairwise('croakc')))
-# --> {'c': 'r', 'r': 'o', 'o': 'a', 'a': 'k', 'k': 'c'}
+print(dict(pairwise('croakc'[::-1])))
+# --> {'c': 'k', 'k': 'a', 'a': 'o', 'o': 'r', 'r': 'c'}
 ```
 
 # 函数如何引入比较器
