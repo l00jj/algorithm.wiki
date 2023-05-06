@@ -44,7 +44,9 @@ https://docs.python.org/zh-cn/3/howto/sorting.html#sortinghowto
 
 ## pairwise 重叠输出
 > [itertools.pairwise()](https://docs.python.org/zh-cn/3/library/itertools.html?highlight=pairwise#itertools.pairwise)  
-`# pairwise('ABCDEFG') --> AB BC CD DE EF FG`
+
+`# pairwise('ABCDEFG') --> AB BC CD DE EF FG`  
+
 
 在多个迭代器上并行迭代，从每个迭代器返回一个数据项组成元组。  
 ```python
