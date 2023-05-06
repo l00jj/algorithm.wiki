@@ -51,7 +51,12 @@ print(list(zip(range(4),range(5),range(6),range(7))))
 ## pairwise 重叠输出
 > [itertools.pairwise()](https://docs.python.org/zh-cn/3/library/itertools.html?highlight=pairwise#itertools.pairwise)  
 
-`# pairwise('ABCDEFG') --> AB BC CD DE EF FG`  
+```python
+pairwise('ABCDEFG')
+# --> AB BC CD DE EF FG
+print(dict(pairwise('croakc')))
+# --> {'c': 'r', 'r': 'o', 'o': 'a', 'a': 'k', 'k': 'c'}
+```
 
 # 函数如何引入比较器
 ```python
