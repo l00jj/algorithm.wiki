@@ -8,6 +8,11 @@ b:
 # 等价于
 while a and b:
 ```
+## 字母顺序类
+```python
+log = {ch: w for ch, w in zip(chars, vals)}
+for i, ch in enumerate(ascii_lowercase, 1): log.setdefault(ch, i)
+```
 
 ## 统计
 ### 数组内特定统计某个数出现次数
