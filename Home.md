@@ -25,13 +25,17 @@ Math.log10(y) / Math.log10(x)
 ## Java
 ### 便捷模板
 ```java
+
+
+
 class console {
-    public static <T> void log(T... input){
+    public static void log(Object... args) {
         StringBuilder sb = new StringBuilder();
-        for (T i: input) {
-            sb.append(i.toString());
-            sb.append(' ');
+        for (Object arg : args) {
+            sb.append(arg);
+            sb.append(", ");
         }
+        if (sb.length() > 0) sb.setLength(sb.length() - 2);
         System.out.println(sb.toString());
     }
 }
