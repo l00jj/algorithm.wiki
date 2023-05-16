@@ -27,6 +27,36 @@ class Solution {
     }
 }
 ```
+# 数组分界排序
+```java
+// arr 数组, target 预设判定位置, low 范围左界, high 范围右界
+    public void rangeSort(int[] arr, int target, int low, int high) {
+        if (target == high) return;
+
+        while(low < high){
+            int position = toSort(arr, low ,high);
+            if(position == target){
+                break;
+            } else if (position < target) {
+                low = position + 1;
+            } else {
+                high = position - 1;
+            }
+        }
+    }
+
+    public int toSort(int[]arr, int low, int high){
+        int key = arr[low];
+        while(low < high){
+            while(low < high && arr[high] >= key) high--;
+            arr[low] = arr[high];
+            while(low < high && arr[low] < key) low++;
+            arr[high] = arr[low];
+        }
+        arr[low] = key;
+        return low;
+    }
+```
 # Map和TreeMap配合模板
 ```java
 var groups = new HashMap<Integer, TreeMap<Integer, Integer>>();
