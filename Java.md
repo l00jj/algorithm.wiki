@@ -31,17 +31,23 @@ class Solution {
 基本思想是基于随机取一个数，把小于等这个数的安排在左侧，大于的安排在右侧，逐步细分
 这个是较优的代码方案，记忆点，tail最后会落在<=target最后一个下标上
 ```java
-void quicksort(int[] list, int left, int right) {
-    if (left >= right) return;
-    int head = left - 1, tail = right + 1
-    int target = list[head + tail >> 1];
-    while (head < tail) {
-        do head++; while (list[head] < target);
-        do tail--; while (list[tail] > target);
-        if (head < tail) swap(list[head], list[tail]);
+    static void quicksort(int[] list, int[] item, int left, int right) {
+        if (left >= right) return;
+        int head = left - 1, tail = right + 1;
+        int target = item[list[head + tail >> 1]];
+        while (head < tail) {
+            do head++; while (item[list[head]] < target);
+            do tail--; while (item[list[tail]] > target);
+            if (head < tail) swap(list, head, tail);
+        }
+        quicksort(list, item, left, tail); quicksort(list, item, tail + 1, right);
     }
-    quicksort(list, left, tail), quicksort(list, tail + 1, right);
-}
+
+    static void swap(int[] arr, int i, int j) {
+        int tmp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = tmp;
+    }
 ```
 
 # 数组分界排序
