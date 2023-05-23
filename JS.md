@@ -31,3 +31,15 @@ class B extends A{};
 var b = new B();
 Object.getPrototypeOf(b) === B.prototype // true b的原型是和B.prototype是致的都是指b对象的原型，而如果继续翻这个原型可以找到A的原型，因为B继承A
 ```
+
+# 防抖
+事件延迟`T`ms执行，期间触发重新计算延迟`T`，执行时永远采用新参数执行
+```javascript
+var debounce = function(fn, t) {
+    let time = 0;
+    return function(...args) {
+        clearTimeout(time);
+        time = setTimeout(() => fn(...args), t);
+    }
+};
+```
