@@ -27,6 +27,23 @@ class Solution {
     }
 }
 ```
+# 快排模版
+基本思想是基于随机取一个数，把小于等这个数的安排在左侧，大于的安排在右侧，逐步细分
+这个是较优的代码方案，记忆点，tail最后会落在<=target最后一个下标上
+```java
+void quicksort(int list[], int left, int right) {
+    if (left >= right) return;
+    int head = left - 1, tail = right + 1
+    int target = list[head + tail >> 1];
+    while (head < tail) {
+        do head++; while (list[head] < target);
+        do tail--; while (list[tail] > target);
+        if (head < tail) swap(list[head], list[tail]);
+    }
+    quicksort(list, left, tail), quicksort(list, tail + 1, right);
+}
+```
+
 # 数组分界排序
 ```java
 // arr 数组, target 预设判定位置, low 范围左界, high 范围右界
