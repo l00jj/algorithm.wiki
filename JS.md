@@ -43,3 +43,38 @@ var debounce = function(fn, t) {
     }
 };
 ```
+
+# 节流
+无任务时首次触发正常执行，完毕后进入`T`ms冷却状态，如期间有触发，不马上执行，记录最后一次传入参数，在`T`ms计时结束后用最新的参数执行，并再次进入冷却状态。
+```
+/**
+ * @param {Function} fn
+ * @param {number} t
+ * @return {Function}
+ */
+var throttle = function(fn, t) {
+    let open = true;
+    let lastArgs = null;
+
+    function check() {
+        if (lastArgs) {
+            trigger(...lastArgs);
+            lastArgs = null;
+        } else open = true
+    }
+
+    function trigger(...args) {
+        setTimeout(check, t);
+        return fn(...args);
+    }
+
+    return function(...args) {
+        if (open) {
+            open = false;
+            trigger(...args);
+        } else {
+            lastArgs = args;
+        }
+    }
+};
+```
