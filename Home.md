@@ -52,7 +52,7 @@ class console {
 ### 便捷模板
 ```python []
 dic = defaultdict(int)
-dic = defaultdict(lambda -1)
+dic = defaultdict(lambda i:-1)
 ```
 ```java
 Deque<Integer> stack = new ArrayDeque();
