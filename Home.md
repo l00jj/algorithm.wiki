@@ -27,7 +27,6 @@ Math.log10(y) / Math.log10(x)
 ```java
 
 
-
 class console {
     public static void log(Object... args) {
         StringBuilder sb = new StringBuilder();
@@ -48,6 +47,12 @@ class console {
         return new String(chars);
     }
 }
+```
+## Python
+### 便捷模板
+```python []
+dic = defaultdict(int)
+dic = defaultdict(lambda -1)
 ```
 ```java
 Deque<Integer> stack = new ArrayDeque();
