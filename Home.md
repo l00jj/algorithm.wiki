@@ -57,6 +57,13 @@ class console {
 ## Python
 ### 便捷模板
 ```python []
+num = 5
+formatted_num = '{:08b}'.format(num)
+print(formatted_num) 0000
+```
+上面的代码会输出`00000101`，这是一个长度为8的二进制字符串。其中`{:08b}`是一个格式化字符串，其中0表示用0填充，8表示总长度为8，b表示以二进制格式输出。
+
+```python []
 dic = defaultdict(int)
 dic = defaultdict(lambda i:-1)
 ```
