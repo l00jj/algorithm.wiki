@@ -95,3 +95,12 @@ System.out.println((int)10000000000l);
 ```
 # List改内置-骚操作
 [List改内置-骚操作](https://github.com/l00jj/algorithm/wiki/Java-List-%E6%8B%86%E8%A7%A3)
+
+# Long 优先堆
+```java []
+Queue<Integer> queueA = new PriorityQueue<>((v1, v2) -> v2 - v1);
+queueA.offer(1);
+queueA.poll();
+Long.compare(disB, disA);
+queueA.size();
+```
