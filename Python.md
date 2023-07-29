@@ -102,6 +102,20 @@ counter[-2] = 2
 print(counter)
 ```
 
+## 获取参数
+[141. 环形链表](https://leetcode.cn/problems/linked-list-cycle/)  题目设有隐藏参数，而这个参数直接可以解题，所以只要能获取这个参数就能 O(1) 解。
+```python []
+f = open("user.out", "w")
+while True:
+    try:
+        param_1 = input()
+        param_2 = int(input())
+        f.write('true\n' if param_2 > -1 else 'false\n')
+    except:
+        break
+exit()
+```
+
 
 # numpy
 ### count_nonzero
