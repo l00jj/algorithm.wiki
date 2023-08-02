@@ -63,6 +63,17 @@ print(dict(pairwise('croakc'[::-1])))
 # --> {'c': 'k', 'k': 'a', 'a': 'o', 'o': 'r', 'r': 'c'}
 ```
 
+## permutations 全部排列组合枚举器
+> [itertools. permutations()](http://study.yali.edu.cn/pythonhelp/library/itertools.html#itertools.permutations)  
+
+```python
+combinations = itertools.permutations([a, b, c])
+for combination in combinations:
+    print(combination)
+# (a,b,c) ... (c,b,a)
+```
+
+
 # 函数如何引入比较器
 ```python
 import operator
