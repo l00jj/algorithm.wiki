@@ -1,3 +1,10 @@
+# 特性测试
+
+[babeljs在线测试](https://babeljs.io/repl#?)  
+[babeljs 核心包 core-js](https://github.com/zloirock/core-js/)  
+[es规范文件](https://tc39.es/ecma262/#sec-promise.all)  
+
+
 # 查对象原型链
 输入obj和class，查询obj是否是class生成的对象，或者是class超类生成的对象
 ```javascript
