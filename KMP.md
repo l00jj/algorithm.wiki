@@ -75,6 +75,13 @@ class Solution {
                 j++;
             }
         }
+
+        // 另外一个双循环版本
+        // while (sIndex <= source[0] && tIndex < target.length) {
+        //     while (tIndex > -1 && source[sIndex] != target[tIndex]) tIndex = next[tIndex];
+        //     sIndex++;
+        //     tIndex++;
+        // }
         return -1;
     }
 
