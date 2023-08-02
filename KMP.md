@@ -1,7 +1,12 @@
 # 模板
 容易理解的版本：https://zhuanlan.zhihu.com/p/83334559
-容易记忆的版本：https://blog.csdn.net/weixin_52622200/article/details/110563434
+容易记忆的版本：https://blog.csdn.net/weixin_52622200/article/details/110563434  
 [力扣官方模板](https://leetcode.cn/problems/find-the-index-of-the-first-occurrence-in-a-string/solution/shi-xian-strstr-by-leetcode-solution-ds6y/)  
+
+记忆重点：
+1. 理解为动态规划，需要造一个 $next[]$，表示匹配失败是匹配字符下标往前跳到什么地方；
+2. $next[]$ 实际代表就是当前位置前面位置都是适配的字符，反过来，造 $next[]$时也适用；
+3. 造 $next[]$的分支判断是先判断当前是否符合，再一起进行，起始为 `left=-1, right=0`；
 
 ```java []
 class Solution {
