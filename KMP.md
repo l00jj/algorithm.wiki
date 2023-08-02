@@ -13,6 +13,50 @@
 1. 造 $next[]$中若一起前进后还是相等，是 `next[right] = next[left]`，因为之前都一致，如果错一个都错，理解为并集查；
 2. 由于第 $1$点导致除了下标 $0$以外还有大量 $-1$跳转，所以如果进行并集优化，在使用时不能按照逐步分解使用需要在跳转后下标 $+1$；
 
+
+# 不使用并集查优化的模板
+
+上面优化流程实际会导致使用时需要双循环，如果字符串中只要小量的重复前缀，实际可能不优化会更好。
+
+```java []
+    private int[] createNext(char[] list) {
+        final int end = list.length - 1; 
+        int[] next = new int[list.length];
+        int left = -1, right = 0;
+        next[0] = -1;
+
+        while (right < end) {
+            if (left == -1 || list[left] == list[right]) {
+                if (list[++left] == list[++right]) {
+                    next[right] = left;
+                } else {
+                    next[right] = left;
+                    left = next[left];
+                }
+            } else left = next[left];
+        }
+
+        return next;
+    }
+
+    private int kmp(int[] source, char[] target, int[] next) {
+        int sIndex = 1, tIndex = 0;
+        while (sIndex <= source[0] && tIndex < target.length) {
+            if (source[sIndex] == target[tIndex]) {
+                sIndex++;
+                tIndex++;
+            } else {
+                if (tIndex == 0) {
+                    sIndex++;
+                } else {
+                    tIndex = next[tIndex];
+                }
+            }
+        }
+        return tIndex;
+    }
+```
+
 # 力扣官方模板
 [力扣官方模板](https://leetcode.cn/problems/find-the-index-of-the-first-occurrence-in-a-string/solution/shi-xian-strstr-by-leetcode-solution-ds6y/)  
 
@@ -52,45 +96,4 @@ class Solution {
         return next;
     }   
 }
-```
-
-# 不使用并集查优化的模板
-
-```java []
-    private int[] createNext(char[] list) {
-        final int end = list.length - 1; 
-        int[] next = new int[list.length];
-        int left = -1, right = 0;
-        next[0] = -1;
-
-        while (right < end) {
-            if (left == -1 || list[left] == list[right]) {
-                if (list[++left] == list[++right]) {
-                    next[right] = left;
-                } else {
-                    next[right] = left;
-                    left = next[left];
-                }
-            } else left = next[left];
-        }
-
-        return next;
-    }
-
-    private int kmp(int[] source, char[] target, int[] next) {
-        int sIndex = 1, tIndex = 0;
-        while (sIndex <= source[0] && tIndex < target.length) {
-            if (source[sIndex] == target[tIndex]) {
-                sIndex++;
-                tIndex++;
-            } else {
-                if (tIndex == 0) {
-                    sIndex++;
-                } else {
-                    tIndex = next[tIndex];
-                }
-            }
-        }
-        return tIndex;
-    }
 ```
