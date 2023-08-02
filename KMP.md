@@ -46,11 +46,8 @@
                 sIndex++;
                 tIndex++;
             } else {
-                if (tIndex == 0) {
-                    sIndex++;
-                } else {
-                    tIndex = next[tIndex];
-                }
+                if (tIndex == 0) sIndex++;
+                else tIndex = next[tIndex];
             }
         }
         return tIndex;
