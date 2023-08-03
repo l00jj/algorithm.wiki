@@ -7,3 +7,8 @@
 
 # 大佬博客
 [stefanjudis](https://www.stefanjudis.com/)  
+
+# Note
+```
+$\mathcal{O}(1)$
+```
