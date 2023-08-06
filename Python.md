@@ -8,6 +8,14 @@ b:
 # 等价于
 while a and b:
 ```
+
+继续解包
+```python []
+items = [[1,2],[2,4]]
+for idx,(profit,categorie) in enumerate(items):
+    print(idx,profit,categorie)
+```
+
 ## 字母顺序类
 ```python
 log = {ch: w for ch, w in zip(chars, vals)}
