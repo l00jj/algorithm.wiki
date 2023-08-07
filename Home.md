@@ -22,6 +22,18 @@ Math.log10(y) / Math.log10(x)
 ### 余数技巧
 如果需要`%n`但又需要保留n，即`n%n`希望得到不是0是n，可以这样处理`(x - 1) % n + 1`  
 
+
+# 数学
+## 四舍五入
+公式：
+$\left\lceil\dfrac{\textit{purchaseAmount}+5}{10}\right\rceil\cdot 10$
+```python []
+class Solution:
+    def accountBalanceAfterPurchase(self, purchaseAmount: int) -> int:
+        return 100 - (purchaseAmount + 5) // 10 * 10
+```
+
+
 ## 语言技巧
 ### 利用数组作为哈希值
 Java中使用`List`存放数字，相同顺序相同值的`List`可被`Map`认为是一致的键
