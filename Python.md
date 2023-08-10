@@ -112,6 +112,10 @@ https://www.cnblogs.com/happyyangyanghappy/p/17085375.html
 它主要的特点是需要一个额外的数列，并且原地修改这个数列，如果是pop这种弹出操作，数列会真实减少长度
 http://study.yali.edu.cn/pythonhelp/library/heapq.html
 
+## 巧用优先堆API获取最小n个值
+[nsmallest](http://study.yali.edu.cn/pythonhelp/library/heapq.html?highlight=nsmallest#heapq.nsmallest)  
+`nsmallest([],3)`可以获取最小 3 个值
+
 ## List的下标取值范围
 可以看到，-5%3本应是-2越界查询，但是python会识别出需要尽量在数列内找到一个下标所以自动+3找到下标1返回，但直接-2是表示倒数第二个的意思
 ```python
