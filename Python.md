@@ -137,6 +137,8 @@ exit()
 
 
 # numpy
+
+### argpartition
 [numpy.argpartition](https://numpy.org/doc/stable/reference/generated/numpy.argpartition.html#numpy-argpartition)  
 找到数组中第 a 个最小值的并返回下标列表
 ```python []
@@ -146,8 +148,17 @@ indices = np.argpartition(a, 3)
 print(indices) # [0 1 2]
 ```
 
+### partition
+[numpy.partition](https://numpy.org/doc/stable/reference/generated/numpy.partition.html#numpy-partition)  
+找到数组中第 a 个最小值的并返回数值列表
+```python []
+import numpy as np
+a = np.array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
+smallest_three = np.partition(a, 3)[:3]
+print(smallest_three) # [1 2 3]
+```
 
-## count_nonzero
+### count_nonzero
 [numpy.count_nonzero](https://numpy.org/doc/stable/reference/generated/numpy.count_nonzero.html#numpy-count-nonzero)  
 统计非0非None的数量
 ```python
