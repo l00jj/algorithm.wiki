@@ -137,7 +137,17 @@ exit()
 
 
 # numpy
-### count_nonzero
+[numpy.argpartition](https://numpy.org/doc/stable/reference/generated/numpy.argpartition.html#numpy-argpartition)  
+找到数组中第 a 个最小值的并返回下标列表
+```python []
+import numpy as np
+a = np.array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
+indices = np.argpartition(a, 3)
+print(indices) # [0 1 2]
+```
+
+
+## count_nonzero
 [numpy.count_nonzero](https://numpy.org/doc/stable/reference/generated/numpy.count_nonzero.html#numpy-count-nonzero)  
 统计非0非None的数量
 ```python
