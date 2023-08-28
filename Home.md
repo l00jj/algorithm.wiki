@@ -30,8 +30,8 @@ class Solution:
 ```
 
 ## 以n为底的对数
-python 的以2为底写法 `log2(n)` 如果需要特定底 `floor(log(num) / log(n))`
-java 的以 n 为底的写法 `(int) (Math.log(num) / Math.log(n));`
+python 的以2为底写法 `log2(n)` 如果需要特定底 `floor(log(num) / log(n))`  
+java 的以 n 为底的写法 `(int) (Math.log(num) / Math.log(n));`  
 
 验证可行，64以内都是正常：
 ```python []
