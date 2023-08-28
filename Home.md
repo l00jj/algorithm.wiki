@@ -29,6 +29,17 @@ class Solution:
         return 100 - (purchaseAmount + 5) // 10 * 10
 ```
 
+## 以n为底的对数
+python 的以2为底写法 `log2(n)` 如果需要特定底 `floor(log(num) / log(n))`
+java 的以 n 为底的写法 `(int) (Math.log(num) / Math.log(n));`
+
+验证可行，64以内都是正常：
+```python []
+for i in range(64):            
+    num = floor(log(1 << i) / log(2))
+    print(num, num == i)
+```
+
 ## 余数技巧
 如果需要 $\bmod\ n$ 但又需要保留 $n$ ，即 $n\bmod n$ 希望得到不是 $0$ 是 $n$，可以这样处理`(x - 1) % n + 1`  
 
