@@ -1,6 +1,6 @@
 # Menu
 
-[]https://github.com/l00jj/algorithm/wiki/%E6%96%87%E6%A1%A3%E5%85%AC%E5%BC%8F
+[文档公式](https://github.com/l00jj/algorithm/wiki/%E6%96%87%E6%A1%A3%E5%85%AC%E5%BC%8F)  
 
 # API
 [Python](https://docs.python.org/zh-cn/3/index.html)  
