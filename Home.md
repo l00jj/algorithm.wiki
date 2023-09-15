@@ -1,3 +1,9 @@
+算法博客
+
+longluo http://www.longluo.me/  
+
+
+
 # 位运算
 ## 获取二进制数位
 获取最低位第一个1
