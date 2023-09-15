@@ -2,6 +2,7 @@
 
 longluo http://www.longluo.me/  
 
+机器学习入门科普 https://illustrated-machine-learning.github.io/index.html#/  
 
 
 # 位运算
