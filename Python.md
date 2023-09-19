@@ -27,6 +27,11 @@ for i, ch in enumerate(ascii_lowercase, 1): log.setdefault(ch, i)
 ```python
 [0,0,0,1].count(1)
 ```
+### 与Java的Integer.bit_count功能一致的函数
+```python
+(5).bit_count() # 3
+```
+
 ## 倒序对比
 `a == a[::-1]`，字符串头部与结尾双指针对比，常用于回文判断
 ## 使用defaultdict修改默认行为
