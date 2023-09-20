@@ -85,6 +85,15 @@ class Solution {
 var groups = new HashMap<Integer, TreeMap<Integer, Integer>>();
 for (int x : nums) groups.computeIfAbsent((x % k), key -> new TreeMap<>()).merge(x, 1, Integer::sum);
 ```
+
+# 数列转数组
+```java []
+// List<Integer> -> int[]
+list.stream().mapToInt(Integer::intValue).toArray();
+// List<Long> -> long[]
+list.stream().mapToLong(Integer::longValue).toArray();
+```
+
 # 浮点值转int不会出现越界
 Math.floor()存在一定的int保护机制，原理是浮点值转int时不会出现越界，最后一个硬转int会出现越界负数，数值不正确
 ```java
