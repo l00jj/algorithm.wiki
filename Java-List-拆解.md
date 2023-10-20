@@ -1,5 +1,7 @@
 # 拆解 List
-通过拆解 List 提速不一定需要完全拆解。 如 [15. 三数之和](https://leetcode.cn/problems/3sum/)  中，方法快慢并重要，方法 30ms 和 9ms 的解法都可以通过一重拆解达到 0ms 的目的。
+通过拆解 List 提速不一定需要完全拆解。 如 [15. 三数之和](https://leetcode.cn/problems/3sum/)  中，方法快慢并重要，方法 30ms 和 9ms 的解法都可以通过一重拆解达到 0ms 的目的；
+
+所以重点在于尝试**把计算环节放入size()中**，在 [2901. 最长相邻不相等子序列 II - 第 115 场双周赛](https://github.com/l00jj/algorithm/issues/127) 这题甚至只能放在 `size()` ，如果外置计算过程只能 $12ms$ ，置于 `size()` 能加速至 $0ms$；
 
 ## 单层拆解
 ```java []
