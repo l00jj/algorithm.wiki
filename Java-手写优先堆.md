@@ -1,4 +1,44 @@
-# 简易 - 支持索引
+# 原地堆化
+
+原地堆化复杂度为 $\mathcal{O}(n)$ ；
+
+```java []
+class Solution {
+    public long pickGifts(int[] gifts, int k) {
+        int[] heap = new int[gifts.length + 1];
+        System.arraycopy(gifts, 0, heap, 1, gifts.length);
+        
+        buildHeap(heap);
+
+        for (int i = 0; i < k; i++) {
+            heap[1] = (int)Math.sqrt(heap[1]);
+            adjustDown(heap, 1);
+        }
+
+        long result = 0;
+        for (int it : heap) result += it;
+
+        return result;
+    }
+
+    private void buildHeap(int[] heap) {
+        for (int i = heap.length >> 1; i > 0; i--) adjustDown(heap, i);
+    }
+
+    private void adjustDown(int[] heap, int idx) {
+        for (int next = idx << 1; next < heap.length; next <<= 1) {
+            if (next + 1 < heap.length && heap[next | 1] > heap[next]) next |= 1;
+            if (heap[next] <= heap[idx]) break;
+            int tmp = heap[idx];
+            heap[idx] = heap[next];
+            heap[next] = tmp;
+            idx = next;
+        }
+    }
+}
+```
+
+# 经典版 - 支持索引
 
 只能取最小，支持 `int`， `list[0]` 为结尾下标。
 
