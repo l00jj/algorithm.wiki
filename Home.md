@@ -5,6 +5,32 @@ longluo http://www.longluo.me/
 机器学习入门科普 https://illustrated-machine-learning.github.io/index.html#/  
 
 
+# Java Console.log
+```java
+
+
+class console {
+    public static void log(Object... args) {
+        StringBuilder sb = new StringBuilder();
+        for (Object arg : args) {
+            sb.append(arg);
+            sb.append(", ");
+        }
+        if (sb.length() > 0) sb.setLength(sb.length() - 2);
+        System.out.println(sb.toString());
+    }
+}
+    public static String to2(int num) {
+        int len = 32;
+        char[] chars = new char[len];
+        for (int i = 0; i < len; i++) {
+            chars[len - i - 1] = (char)('0' + (num >> i & 1));
+        }
+        return new String(chars);
+    }
+}
+```
+
 # 位运算
 ## 获取二进制数位
 获取最低位第一个1
@@ -62,31 +88,7 @@ Python中使用元组`tuple`作为键，如果两个元组元素和顺序一致�
 
 
 ## Java
-### 便捷模板
-```java
 
-
-class console {
-    public static void log(Object... args) {
-        StringBuilder sb = new StringBuilder();
-        for (Object arg : args) {
-            sb.append(arg);
-            sb.append(", ");
-        }
-        if (sb.length() > 0) sb.setLength(sb.length() - 2);
-        System.out.println(sb.toString());
-    }
-}
-    public static String to2(int num) {
-        int len = 32;
-        char[] chars = new char[len];
-        for (int i = 0; i < len; i++) {
-            chars[len - i - 1] = (char)('0' + (num >> i & 1));
-        }
-        return new String(chars);
-    }
-}
-```
 ## Python
 ### 便捷模板
 ```python []
