@@ -55,11 +55,12 @@ class Solution {
 ```java
     // 数组, 左边界, 右边界, 目标下标
     static int quickSelect(int[] nums, int left, int right, int target) {
-        // 随机化
-        Random random = new Random();
         if (left == right) return nums[target];
-        int index = left + random.nextInt(right - left + 1);
-        swap(nums, index, left);
+        
+        // 随机化
+        // Random random = new Random();
+        // int index = left + random.nextInt(right - left + 1);
+        // swap(nums, index, left);
 
         int x = nums[left], i = left - 1, j = right + 1;
         while (i < j) {
