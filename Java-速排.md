@@ -51,6 +51,34 @@ class Solution {
 ```
 
 # 数组分界排序
+
+```java
+    // 数组, 左边界, 右边界, 目标下标
+    static int quickSelect(int[] nums, int left, int right, int target) {
+        // 随机化
+        Random random = new Random();
+        if (left == right) return nums[target];
+        int index = left + random.nextInt(right - left + 1);
+        swap(nums, index, left);
+
+        int x = nums[left], i = left - 1, j = right + 1;
+        while (i < j) {
+            do i++; while (nums[i] < x);
+            do j--; while (nums[j] > x);
+            if (i < j) swap(nums, i, j);
+        }
+        if (target <= j) return quickSelect(nums, left, j, target);
+        else return quickSelect(nums, j + 1, right, target);
+    }
+
+    static void swap(int[] nums, int i, int j) {
+        int tmp = nums[i];
+        nums[i] = nums[j];
+        nums[j] = tmp;
+    }
+```
+
+## 旧版 - 会被用例针对
 ```java
 // arr 数组, target 预设判定位置, low 范围左界, high 范围右界
     public void rangeSort(int[] arr, int target, int low, int high) {
