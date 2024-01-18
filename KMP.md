@@ -1,4 +1,49 @@
+# Python 版本
 
+这个版本来自 [3008. 找出数组中的美丽下标 II](https://leetcode.cn/problems/find-beautiful-indices-in-the-given-array-ii/) - [第 380 场周赛](https://leetcode.cn/contest/weekly-contest-380) ；
+
+如果单次 KMP 可以直接合并里面的环节，代码是找到全部重叠的开头下标列表；
+
+
+```python []
+class Solution:
+
+    def createNext(self, target: str) -> List[int]:
+        n, left, right = len(target), 0, 1
+        next = [-1] * n
+        while right < n:
+            while right < n and target[left] == target[right]:
+                next[right], left, right = next[left], left + 1, right + 1
+            if right < n: next[right], left = left, next[left]
+            left, right = left + 1, right + 1
+        return next
+
+    def kmp(self, source: str, target: str) -> List[int]:
+        n, m = len(source), len(target)
+        next = self.createNext(target)
+
+        # 单独对 target 自身做一次 kmp 找到匹配后最近一个重启前缀点
+        reStart = -1
+        for tHeadChar in target[1:]:
+            reStart += 1
+            while reStart > -1 and target[reStart] != tHeadChar: reStart = next[reStart]
+
+        tIndex = 0
+        res = []
+        for sIndex, sChar in enumerate(source):
+            if target[tIndex] == sChar:
+                if tIndex == m - 1:
+                    # 单次 kmp 直接反馈 即可 即可
+                    res.append(sIndex - m + 1)
+                    # 由于需要继续检测下个位置，这里人为加入一次错误并回到最近一个前缀点
+                    tIndex = reStart
+            else:
+                while tIndex > -1 and target[tIndex] != sChar: tIndex = next[tIndex]
+            tIndex += 1
+        return res
+```
+
+灵神的理解（可以不看）：https://www.zhihu.com/question/21923021/answer/37475572
 容易理解的版本：https://zhuanlan.zhihu.com/p/83334559
 容易记忆的版本：https://blog.csdn.net/weixin_52622200/article/details/110563434  
 
