@@ -43,8 +43,8 @@ class Solution:
         return res
 ```
 
-灵神的理解（可以不看）：https://www.zhihu.com/question/21923021/answer/37475572
-容易理解的版本：https://zhuanlan.zhihu.com/p/83334559
+灵神的理解（可以不看）：https://www.zhihu.com/question/21923021/answer/37475572  
+容易理解的版本：https://zhuanlan.zhihu.com/p/83334559  
 容易记忆的版本：https://blog.csdn.net/weixin_52622200/article/details/110563434  
 
 # 要点记忆
