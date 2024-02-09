@@ -16,6 +16,12 @@ for idx,(profit,categorie) in enumerate(items):
     print(idx,profit,categorie)
 ```
 
+## or 排空返回
+```python []
+a, b = None, 1
+return a or b # 1
+```
+
 ## 字母顺序类
 ```python
 log = {ch: w for ch, w in zip(chars, vals)}
